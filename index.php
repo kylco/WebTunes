@@ -346,61 +346,61 @@ document.addEventListener('DOMContentLoaded', function() {
     const visualizer = document.getElementById('visualizer');
     
     // Set the stream URL
-    const streamUrl = 'SOUNDFILE.';
-audioPlayer.src = streamUrl;
-audioPlayer.crossOrigin = "anonymous";
+    const streamUrl = 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3';
+    audioPlayer.src = streamUrl;
+    audioPlayer.crossOrigin = "anonymous";
 
-// For live streams, we don't have a duration
-durationEl.textContent = 'Live Stream';
+    // For live streams, we don't have a duration
+    durationEl.textContent = 'Live Stream';
 
-// Play/Pause functionality
-playPauseBtn.addEventListener('click', function() {
-    if (audioPlayer.paused) {
-        playStream();
-    } else {
-        pauseStream();
-    }
-});
-
-function playStream() {
-    audioPlayer.play()
-    .then(() => {
-        playIcon.className = 'fas fa-pause';
-    albumArt.classList.add('playing');
-    statusEl.textContent = 'Now playing';
-    updateTrackInfo();
-    })
-    .catch(error => {
-        console.error('Playback failed:', error);
-        statusEl.textContent = 'Playback failed. Click play to try again.';
+    // Play/Pause functionality
+    playPauseBtn.addEventListener('click', function() {
+        if (audioPlayer.paused) {
+            playStream();
+        } else {
+            pauseStream();
+        }
     });
-}
 
-function pauseStream() {
-    audioPlayer.pause();
-    playIcon.className = 'fas fa-play';
-albumArt.classList.remove('playing');
-statusEl.textContent = 'Paused';
-}
-
-// Volume control
-volumeSlider.addEventListener('input', function() {
-    audioPlayer.volume = this.value / 100;
-});
-
-// Update progress (for live streams this is just an indicator)
-audioPlayer.addEventListener('timeupdate', function() {
-    if (audioPlayer.duration) {
-        const progressPercent = (audioPlayer.currentTime / audioPlayer.duration) * 100;
-        progress.style.width = `${progressPercent}%`;
-        
-        // Format time
-        currentTimeEl.textContent = formatTime(audioPlayer.currentTime);
-    } else {
-        // For live streams, just show elapsed time
-        currentTimeEl.textContent = formatTime(audioPlayer.currentTime);
+    function playStream() {
+        audioPlayer.play()
+            .then(() => {
+                playIcon.className = 'fas fa-pause';
+                albumArt.classList.add('playing');
+                statusEl.textContent = 'Now playing';
+                updateTrackInfo();
+            })
+            .catch(error => {
+                console.error('Playback failed:', error);
+                statusEl.textContent = 'Playback failed. Click play to try again.';
+            });
     }
-});
+
+    function pauseStream() {
+        audioPlayer.pause();
+        playIcon.className = 'fas fa-play';
+        albumArt.classList.remove('playing');
+        statusEl.textContent = 'Paused';
+    }
+
+    // Volume control
+    volumeSlider.addEventListener('input', function() {
+        audioPlayer.volume = this.value / 100;
+    });
+
+    // Update progress (for live streams this is just an indicator)
+    audioPlayer.addEventListener('timeupdate', function() {
+        if (audioPlayer.duration) {
+            const progressPercent = (audioPlayer.currentTime / audioPlayer.duration) * 100;
+            progress.style.width = `${progressPercent}%`;
+
+            // Format time
+            currentTimeEl.textContent = formatTime(audioPlayer.currentTime);
+        } else {
+            // For live streams, just show elapsed time
+            currentTimeEl.textContent = formatTime(audioPlayer.currentTime);
+        }
+    });
 
 // Click on progress bar to seek (not applicable for live streams)
 progressBar.addEventListener('click', function(e) {
@@ -435,11 +435,13 @@ function updateTrackInfo() {
     trackArtist.textContent = currentTrack.artist;
     
     // Change track info periodically to simulate a live stream
-    setInterval(() => {
-        const newTrack = tracks[Math.floor(Math.random() * tracks.length)];
-        trackTitle.textContent = newTrack.title;
-        trackArtist.textContent = newTrack.artist;
-    }, 15000);
+    if (!trackInfoInterval) {
+        trackInfoInterval = setInterval(() => {
+            const newTrack = tracks[Math.floor(Math.random() * tracks.length)];
+            trackTitle.textContent = newTrack.title;
+            trackArtist.textContent = newTrack.artist;
+        }, 15000);
+    }
 }
 
 // Visualizer animation
@@ -464,6 +466,7 @@ audioPlayer.addEventListener('pause', () => {
 });
 
 let visualizerInterval;
+let trackInfoInterval;
 
 // Handle errors
 audioPlayer.addEventListener('error', function(e) {
