@@ -6,6 +6,18 @@
 <title>Kastor Radio - Modern Web Player</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
+:root {
+    --gradient-primary: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+    --gradient-primary-90: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);
+    --gradient-background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    --color-primary: #6a11cb;
+    --color-secondary: #2575fc;
+    --color-text-muted: #a0a0c0;
+    --color-bg-dark: rgba(25, 25, 35, 0.8);
+    --color-overlay: rgba(255, 255, 255, 0.1);
+    --shadow-primary: 0 5px 15px rgba(106, 17, 203, 0.4);
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -14,7 +26,7 @@
 }
 
 body {
-    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    background: var(--gradient-background);
     color: #fff;
     min-height: 100vh;
     display: flex;
@@ -26,7 +38,7 @@ body {
 .player-container {
     width: 100%;
     max-width: 450px;
-    background: rgba(25, 25, 35, 0.8);
+    background: var(--color-bg-dark);
     backdrop-filter: blur(10px);
     border-radius: 20px;
     box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
@@ -37,21 +49,22 @@ body {
 .header {
     padding: 25px 25px 15px;
     text-align: center;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid var(--color-overlay);
 }
 
 .station-name {
     font-size: 1.8rem;
     font-weight: 700;
     margin-bottom: 5px;
-    background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);
+    background: var(--gradient-primary-90);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
 
 .station-tagline {
     font-size: 0.9rem;
-    color: #a0a0c0;
+    color: var(--color-text-muted);
     margin-bottom: 10px;
 }
 
@@ -60,7 +73,7 @@ body {
     height: 220px;
     margin: 20px auto;
     border-radius: 50%;
-    background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+    background: var(--gradient-primary);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -69,6 +82,7 @@ body {
     overflow: hidden;
     animation: rotate 20s linear infinite;
     animation-play-state: paused;
+    will-change: transform;
 }
 
 .album-art.playing {
@@ -80,7 +94,7 @@ body {
     position: absolute;
     width: 50%;
     height: 50%;
-    background: rgba(25, 25, 35, 0.8);
+    background: var(--color-bg-dark);
     border-radius: 50%;
     z-index: 2;
 }
@@ -105,10 +119,11 @@ body {
 
 .bar {
     width: 5px;
-    background: linear-gradient(to top, #6a11cb, #2575fc);
+    background: linear-gradient(to top, var(--color-primary), var(--color-secondary));
     border-radius: 3px 3px 0 0;
     height: 10px;
     animation: equalizer 1.5s ease infinite alternate;
+    will-change: height;
 }
 
 .bar:nth-child(2) { animation-delay: 0.1s; }
@@ -138,7 +153,7 @@ body {
 
 .track-artist {
     font-size: 0.9rem;
-    color: #a0a0c0;
+    color: var(--color-text-muted);
 }
 
 .progress-container {
@@ -149,7 +164,7 @@ body {
 .progress-bar {
     width: 100%;
     height: 6px;
-    background: rgba(255, 255, 255, 0.1);
+    background: var(--color-overlay);
     border-radius: 3px;
     cursor: pointer;
     position: relative;
@@ -157,10 +172,11 @@ body {
 
 .progress {
     height: 100%;
-    background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);
+    background: var(--gradient-primary-90);
     border-radius: 3px;
     width: 0%;
     transition: width 0.1s linear;
+    will-change: width;
 }
 
 .time-display {
@@ -168,7 +184,7 @@ body {
     justify-content: space-between;
     margin-top: 5px;
     font-size: 0.8rem;
-    color: #a0a0c0;
+    color: var(--color-text-muted);
 }
 
 .controls {
@@ -195,15 +211,16 @@ body {
 }
 
 .control-btn:hover {
-    background: rgba(255, 255, 255, 0.1);
+    background: var(--color-overlay);
 }
 
 .control-btn.play-pause {
     width: 60px;
     height: 60px;
-    background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+    background: var(--gradient-primary);
     font-size: 1.5rem;
-    box-shadow: 0 5px 15px rgba(106, 17, 203, 0.4);
+    box-shadow: var(--shadow-primary);
+    will-change: transform;
 }
 
 .control-btn.play-pause:hover {
@@ -220,7 +237,7 @@ body {
 .volume-slider {
     flex: 1;
     height: 5px;
-    background: rgba(255, 255, 255, 0.1);
+    background: var(--color-overlay);
     border-radius: 3px;
     outline: none;
     -webkit-appearance: none;
@@ -231,7 +248,7 @@ body {
     width: 16px;
     height: 16px;
     border-radius: 50%;
-    background: #6a11cb;
+    background: var(--color-primary);
     cursor: pointer;
 }
 
@@ -239,8 +256,15 @@ body {
     text-align: center;
     padding: 10px;
     font-size: 0.9rem;
-    color: #a0a0c0;
+    color: var(--color-text-muted);
     min-height: 20px;
+}
+
+.music-icon {
+    font-size: 3rem;
+    color: rgba(255, 255, 255, 0.7);
+    z-index: 3;
+    position: relative;
 }
 
 @keyframes rotate {
@@ -277,7 +301,7 @@ body {
 </div>
 
 <div class="album-art" id="albumArt">
-<i class="fas fa-music" style="font-size: 3rem; color: rgba(255,255,255,0.7); z-index: 3; position: relative;"></i>
+<i class="fas fa-music music-icon"></i>
 </div>
 
 <div class="visualizer" id="visualizer">
@@ -343,85 +367,13 @@ document.addEventListener('DOMContentLoaded', function() {
     const trackTitle = document.getElementById('trackTitle');
     const trackArtist = document.getElementById('trackArtist');
     const statusEl = document.getElementById('status');
-    const visualizer = document.getElementById('visualizer');
-    
-    // Set the stream URL
-    const streamUrl = 'SOUNDFILE.';
-audioPlayer.src = streamUrl;
-audioPlayer.crossOrigin = "anonymous";
+    const bars = document.querySelectorAll('.bar');
 
-// For live streams, we don't have a duration
-durationEl.textContent = 'Live Stream';
+    // State variables
+    let visualizerAnimationId = null;
+    let trackUpdateInterval = null;
 
-// Play/Pause functionality
-playPauseBtn.addEventListener('click', function() {
-    if (audioPlayer.paused) {
-        playStream();
-    } else {
-        pauseStream();
-    }
-});
-
-function playStream() {
-    audioPlayer.play()
-    .then(() => {
-        playIcon.className = 'fas fa-pause';
-    albumArt.classList.add('playing');
-    statusEl.textContent = 'Now playing';
-    updateTrackInfo();
-    })
-    .catch(error => {
-        console.error('Playback failed:', error);
-        statusEl.textContent = 'Playback failed. Click play to try again.';
-    });
-}
-
-function pauseStream() {
-    audioPlayer.pause();
-    playIcon.className = 'fas fa-play';
-albumArt.classList.remove('playing');
-statusEl.textContent = 'Paused';
-}
-
-// Volume control
-volumeSlider.addEventListener('input', function() {
-    audioPlayer.volume = this.value / 100;
-});
-
-// Update progress (for live streams this is just an indicator)
-audioPlayer.addEventListener('timeupdate', function() {
-    if (audioPlayer.duration) {
-        const progressPercent = (audioPlayer.currentTime / audioPlayer.duration) * 100;
-        progress.style.width = `${progressPercent}%`;
-        
-        // Format time
-        currentTimeEl.textContent = formatTime(audioPlayer.currentTime);
-    } else {
-        // For live streams, just show elapsed time
-        currentTimeEl.textContent = formatTime(audioPlayer.currentTime);
-    }
-});
-
-// Click on progress bar to seek (not applicable for live streams)
-progressBar.addEventListener('click', function(e) {
-    if (audioPlayer.duration) {
-        const rect = this.getBoundingClientRect();
-        const percent = (e.clientX - rect.left) / rect.width;
-        audioPlayer.currentTime = percent * audioPlayer.duration;
-    }
-});
-
-// Format time helper
-function formatTime(seconds) {
-    const mins = Math.floor(seconds / 60);
-    const secs = Math.floor(seconds % 60);
-    return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
-}
-
-// Update track info (simulated for demo)
-function updateTrackInfo() {
-    // In a real implementation, you would fetch metadata from the stream
-    // For now, we'll use simulated data
+    // Track data for demo
     const tracks = [
         { title: "Summer Vibes", artist: "Chill Beats Collective" },
         { title: "Midnight Drive", artist: "Synthwave Heroes" },
@@ -429,59 +381,164 @@ function updateTrackInfo() {
         { title: "Ocean View", artist: "Beachside Producers" },
         { title: "Mountain High", artist: "Nature Sounds" }
     ];
-    
-    const currentTrack = tracks[Math.floor(Math.random() * tracks.length)];
-    trackTitle.textContent = currentTrack.title;
-    trackArtist.textContent = currentTrack.artist;
-    
-    // Change track info periodically to simulate a live stream
-    setInterval(() => {
-        const newTrack = tracks[Math.floor(Math.random() * tracks.length)];
-        trackTitle.textContent = newTrack.title;
-        trackArtist.textContent = newTrack.artist;
-    }, 15000);
-}
 
-// Visualizer animation
-const bars = document.querySelectorAll('.bar');
-function animateBars() {
-    bars.forEach(bar => {
-        const randomHeight = Math.random() * 30 + 10;
-        bar.style.height = `${randomHeight}px`;
+    // Set the stream URL
+    const streamUrl = 'SOUNDFILE.';
+    audioPlayer.src = streamUrl;
+    audioPlayer.crossOrigin = "anonymous";
+    audioPlayer.volume = volumeSlider.value / 100;
+
+    // For live streams, we don't have a duration
+    durationEl.textContent = 'Live Stream';
+
+    // Format time helper
+    function formatTime(seconds) {
+        const mins = Math.floor(seconds / 60);
+        const secs = Math.floor(seconds % 60);
+        return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+    }
+
+    // Update track info with random track
+    function updateTrackDisplay() {
+        const track = tracks[Math.floor(Math.random() * tracks.length)];
+        trackTitle.textContent = track.title;
+        trackArtist.textContent = track.artist;
+    }
+
+    // Start track info updates
+    function startTrackUpdates() {
+        // Clear any existing interval
+        if (trackUpdateInterval) {
+            clearInterval(trackUpdateInterval);
+        }
+
+        // Set initial track
+        updateTrackDisplay();
+
+        // Update periodically
+        trackUpdateInterval = setInterval(updateTrackDisplay, 15000);
+    }
+
+    // Stop track info updates
+    function stopTrackUpdates() {
+        if (trackUpdateInterval) {
+            clearInterval(trackUpdateInterval);
+            trackUpdateInterval = null;
+        }
+    }
+
+    // Visualizer animation using requestAnimationFrame
+    function animateBars() {
+        bars.forEach(bar => {
+            const randomHeight = Math.random() * 30 + 10;
+            bar.style.height = `${randomHeight}px`;
+        });
+        visualizerAnimationId = requestAnimationFrame(animateBars);
+    }
+
+    // Start visualizer
+    function startVisualizer() {
+        if (!visualizerAnimationId) {
+            animateBars();
+        }
+    }
+
+    // Stop visualizer
+    function stopVisualizer() {
+        if (visualizerAnimationId) {
+            cancelAnimationFrame(visualizerAnimationId);
+            visualizerAnimationId = null;
+        }
+        bars.forEach(bar => {
+            bar.style.height = '10px';
+        });
+    }
+
+    // Play stream
+    function playStream() {
+        audioPlayer.play()
+            .then(() => {
+                playIcon.className = 'fas fa-pause';
+                albumArt.classList.add('playing');
+                statusEl.textContent = 'Now playing';
+                startTrackUpdates();
+                startVisualizer();
+            })
+            .catch(error => {
+                console.error('Playback failed:', error);
+                statusEl.textContent = 'Playback failed. Click play to try again.';
+            });
+    }
+
+    // Pause stream
+    function pauseStream() {
+        audioPlayer.pause();
+        playIcon.className = 'fas fa-play';
+        albumArt.classList.remove('playing');
+        statusEl.textContent = 'Paused';
+        stopTrackUpdates();
+        stopVisualizer();
+    }
+
+    // Play/Pause button
+    playPauseBtn.addEventListener('click', function() {
+        if (audioPlayer.paused) {
+            playStream();
+        } else {
+            pauseStream();
+        }
     });
-}
 
-// Only animate when playing
-audioPlayer.addEventListener('play', () => {
-    visualizerInterval = setInterval(animateBars, 200);
-});
-
-audioPlayer.addEventListener('pause', () => {
-    clearInterval(visualizerInterval);
-    bars.forEach(bar => {
-        bar.style.height = '10px';
+    // Volume control
+    volumeSlider.addEventListener('input', function() {
+        audioPlayer.volume = this.value / 100;
     });
-});
 
-let visualizerInterval;
+    // Update progress
+    audioPlayer.addEventListener('timeupdate', function() {
+        if (audioPlayer.duration && isFinite(audioPlayer.duration)) {
+            const progressPercent = (audioPlayer.currentTime / audioPlayer.duration) * 100;
+            progress.style.width = `${progressPercent}%`;
+            currentTimeEl.textContent = formatTime(audioPlayer.currentTime);
+        } else {
+            // For live streams, just show elapsed time
+            currentTimeEl.textContent = formatTime(audioPlayer.currentTime);
+        }
+    });
 
-// Handle errors
-audioPlayer.addEventListener('error', function(e) {
-    console.error('Audio error:', e);
-    statusEl.textContent = 'Error loading stream. Please try again.';
-});
+    // Click on progress bar to seek
+    progressBar.addEventListener('click', function(e) {
+        if (audioPlayer.duration && isFinite(audioPlayer.duration)) {
+            const rect = this.getBoundingClientRect();
+            const percent = (e.clientX - rect.left) / rect.width;
+            audioPlayer.currentTime = percent * audioPlayer.duration;
+        }
+    });
 
-// Handle waiting/buffering
-audioPlayer.addEventListener('waiting', function() {
-    statusEl.textContent = 'Buffering...';
-});
+    // Handle errors
+    audioPlayer.addEventListener('error', function(e) {
+        console.error('Audio error:', e);
+        statusEl.textContent = 'Error loading stream. Please try again.';
+        stopTrackUpdates();
+        stopVisualizer();
+    });
 
-audioPlayer.addEventListener('canplay', function() {
-    statusEl.textContent = 'Ready to play';
-});
+    // Handle waiting/buffering
+    audioPlayer.addEventListener('waiting', function() {
+        statusEl.textContent = 'Buffering...';
+    });
 
-// Initialize
-audioPlayer.volume = volumeSlider.value / 100;
+    audioPlayer.addEventListener('canplay', function() {
+        if (audioPlayer.paused) {
+            statusEl.textContent = 'Ready to play';
+        }
+    });
+
+    // Cleanup on page unload
+    window.addEventListener('beforeunload', function() {
+        stopTrackUpdates();
+        stopVisualizer();
+    });
 });
 </script>
 </body>
